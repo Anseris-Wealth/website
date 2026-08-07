@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anseris — Wealth, kept with intention</title>
+    <meta
+      name="description"
+      content="An active budgeting app whose forecast, budget, and goals are correct for lumpy, equity-heavy income."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Playfair+Display:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+/* Hallmark · shared tokens · theme: custom Atelier (Anseris)
+ * vibe: "private desk · warm paper · copper ink"
+ * paper: oklch(94% 0.008 70) · accent: oklch(48% 0.12 50) copper
+ * fonts: Playfair Display + Hanken Grotesk + IBM Plex Mono
+ * axes: light / high-contrast-serif / warm
+ */
+:root {
+  --color-paper: oklch(94.2% 0.008 70);
+  --color-paper-2: oklch(91.5% 0.01 70);
+  --color-paper-3: oklch(88% 0.012 65);
+  --color-rule: oklch(78% 0.01 60);
+  --color-muted: oklch(42% 0.012 55);
+  --color-ink: oklch(8% 0.02 40);
+  --color-ink-soft: oklch(18% 0.02 40);
+  --color-panel: oklch(9% 0.025 40);
+  --color-panel-deep: oklch(5% 0.02 35);
+  --color-accent: oklch(48% 0.12 50);
+  --color-accent-glow: oklch(68% 0.14 55);
+  --color-on-panel: oklch(94% 0.008 70);
+  --color-on-panel-muted: oklch(78% 0.04 70);
+  --color-danger: oklch(40% 0.12 25);
+  --color-focus: oklch(48% 0.12 50);
+
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-body: "Hanken Grotesk", "Segoe UI", sans-serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2rem;
+  --text-2xl: 2.75rem;
+  --text-3xl: 3.75rem;
+  --text-display: clamp(2.75rem, 6vw, 4.5rem);
+  --text-display-s: clamp(2rem, 4vw, 3rem);
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --space-4xl: 7rem;
+  --page-gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-med: 320ms;
+  --rule: 1px solid var(--color-rule);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.75rem;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hallmark · genre: editorial · macrostructure: Split Studio · tone: luxury
+ * theme: custom Atelier · studied: no · enrichment: scroll-scrub desk card
+ * nav: N6 · footer: Ft1 · locked via design.md
+ * Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V4
+ */
+:root {
+  --hero-p: 0;
+  --lift-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* —— Masthead —— */
+.mast {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: var(--space-md) var(--page-gutter) var(--space-lg);
+  background: color-mix(in oklch, var(--color-paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: double 3px var(--color-ink);
+}
+.mast__issue {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-sm);
+}
+.mast__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+}
+.mast__word {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  color: var(--color-ink);
+  text-decoration: none;
+  line-height: 1;
+}
+.mast__links {
+  display: flex;
+  gap: var(--space-lg);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.mast__links a {
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mast__links a:hover {
+  color: var(--color-accent);
+}
+
+/* —— Hero scroll track (Apple-style scrub) —— */
+.hero-track {
+  position: relative;
+  /* Scale scrub length with viewport — short screens need less runway */
+  height: clamp(160vh, 140vh + 20vw, 240vh);
+  background: var(--color-panel-deep);
+  color: var(--color-on-panel);
+}
+.hero-sticky {
+  position: sticky;
+  top: var(--mast-offset, 0px);
+  height: calc(100vh - var(--mast-offset, 0px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-xl);
+  align-items: center;
+  padding: var(--space-2xl) var(--page-gutter) var(--space-xl);
+  overflow: clip;
+  --p: var(--hero-p);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  opacity: calc(0.35 + var(--p) * 0.65);
+  transform: translateY(calc((1 - var(--p)) * 36px));
+  will-change: transform, opacity;
+}
+.hero-copy__kicker {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent-glow);
+  margin: 0 0 var(--space-md);
+  opacity: calc(clamp(0, (var(--p) - 0.05) / 0.2, 1));
+}
+.hero-copy h1 {
+  font-size: var(--text-display);
+  margin: 0 0 var(--space-lg);
+  color: var(--color-on-panel);
+  max-width: 11ch;
+}
+.hero-copy__lede {
+  margin: 0 0 var(--space-xl);
+  max-width: 34ch;
+  color: var(--color-on-panel-muted);
+  font-size: var(--text-md);
+  opacity: calc(clamp(0, (var(--p) - 0.15) / 0.25, 1));
+  transform: translateY(calc((1 - clamp(0, (var(--p) - 0.15) / 0.25, 1)) * 16px));
+}
+.hero-copy__cta {
+  display: inline-block;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--color-panel-deep);
+  background: var(--color-on-panel);
+  text-decoration: none;
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  opacity: calc(clamp(0, (var(--p) - 0.45) / 0.25, 1));
+  transform: translateY(calc((1 - clamp(0, (var(--p) - 0.45) / 0.25, 1)) * 20px));
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.hero-copy__cta:hover {
+  background: var(--color-accent-glow);
+  color: var(--color-ink);
+}
+
+/* Stage + desk card */
+.hero-stage {
+  position: relative;
+  height: min(62vh, 30rem);
+  width: 100%;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  perspective: 960px;
+  perspective-origin: 50% 45%;
+}
+
+@property --tilt-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tilt-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.desk-card {
+  --card-in: clamp(0, var(--p) / 0.35, 1);
+  --detail: clamp(0, (var(--p) - 0.25) / 0.35, 1);
+  --amount: clamp(0, (var(--p) - 0.4) / 0.3, 1);
+  --tilt-x: 0;
+  --tilt-y: 0;
+  --tilt-max: 9;
+
+  position: relative;
+  z-index: 3;
+  width: min(100%, 24rem);
+  aspect-ratio: 1.55 / 1;
+  border-radius: 22px;
+  padding: 1.35rem 1.5rem;
+  color: var(--color-on-panel);
+  background:
+    radial-gradient(120% 90% at 100% 0%, oklch(35% 0.08 45 / 0.55), transparent 55%),
+    linear-gradient(115deg, var(--color-panel) 0%, oklch(18% 0.05 40) 48%, oklch(28% 0.07 45) 100%);
+  box-shadow:
+    0 24px 60px oklch(0% 0 0 / 0.45),
+    0 2px 0 oklch(100% 0 0 / 0.06) inset;
+  transform:
+    translate3d(
+      calc((1 - var(--card-in)) * 48px),
+      calc((1 - var(--card-in)) * 72px),
+      0
+    )
+    scale(calc(0.78 + var(--card-in) * 0.22))
+    rotate(calc((1 - var(--card-in)) * -8deg))
+    rotateX(calc(var(--tilt-y) * var(--tilt-max) * -1deg))
+    rotateY(calc(var(--tilt-x) * var(--tilt-max) * 1deg));
+  opacity: calc(0.2 + var(--card-in) * 0.8);
+  transform-style: preserve-3d;
+  transition: --tilt-x 0.35s ease-out, --tilt-y 0.35s ease-out;
+  will-change: transform, opacity, translate, rotate;
+  animation: float-wobble 6.5s ease-in-out infinite;
+  animation-delay: 0.15s;
+}
+.desk-card__lines {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: calc(0.35 + var(--detail) * 0.65);
+}
+.desk-card__lines span {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(70% 0.1 55 / 0.55),
+    transparent
+  );
+  transform: rotate(-12deg) translateX(calc((1 - var(--detail)) * -40px));
+}
+.desk-card__lines span:nth-child(1) { top: 28%; }
+.desk-card__lines span:nth-child(2) { top: 46%; opacity: 0.7; }
+.desk-card__lines span:nth-child(3) { top: 64%; opacity: 0.45; }
+
+.desk-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  position: relative;
+  z-index: 1;
+  opacity: var(--detail);
+  transform: translateY(calc((1 - var(--detail)) * 12px));
+}
+.desk-card__brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.35rem;
+}
+.desk-card__delta {
+  font-family: var(--font-outlier);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent-glow);
+}
+.desk-card__label {
+  margin-top: 2.1rem;
+  font-family: var(--font-outlier);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: calc(var(--detail) * 0.85);
+  position: relative;
+  z-index: 1;
+}
+.desk-card__label::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 1px;
+  margin-top: 0.35rem;
+  background: oklch(94% 0.008 70 / 0.35);
+  transform: scaleX(var(--amount));
+  transform-origin: left;
+}
+.desk-card__amount {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 5vw, 3.15rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  opacity: var(--amount);
+  transform: translateY(calc((1 - var(--amount)) * 28px)) scale(calc(0.94 + var(--amount) * 0.06));
+}
+.desk-card__mask {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.25rem;
+  font-family: var(--font-outlier);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  opacity: calc(var(--amount) * 0.7);
+  z-index: 1;
+}
+
+/* Satellite assets — float into orbit with scroll */
+.sat {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  width: min(42%, 11.5rem);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid oklch(94% 0.008 70 / 0.12);
+  background: var(--color-paper);
+  box-shadow: 0 18px 40px oklch(0% 0 0 / 0.35);
+  --sat-in: clamp(0, (var(--p) - var(--arrive, 0.35)) / 0.28, 1);
+  --tilt-x: 0;
+  --tilt-y: 0;
+  --tilt-max: 7;
+  opacity: var(--sat-in);
+  transform:
+    translate3d(
+      calc(var(--dx, 0px) * (1 - var(--sat-in))),
+      calc(var(--dy, 40px) * (1 - var(--sat-in))),
+      0
+    )
+    scale(calc(0.86 + var(--sat-in) * 0.14))
+    rotate(calc(var(--spin, 0deg) * (1 - var(--sat-in))))
+    rotateX(calc(var(--tilt-y) * var(--tilt-max) * -1deg))
+    rotateY(calc(var(--tilt-x) * var(--tilt-max) * 1deg));
+  transform-style: preserve-3d;
+  transition: --tilt-x 0.4s ease-out, --tilt-y 0.4s ease-out;
+  will-change: transform, opacity, translate, rotate;
+  pointer-events: none;
+  animation: float-wobble-alt 7s ease-in-out infinite;
+}
+.sat img {
+  width: 100%;
+  display: block;
+}
+.sat--blueprint {
+  top: 4%;
+  right: 0;
+  --arrive: 0.38;
+  --dx: 60px;
+  --dy: -30px;
+  --spin: 8deg;
+  animation-duration: 6.2s;
+  animation-delay: 0.35s;
+}
+.sat--band {
+  bottom: 6%;
+  right: 2%;
+  width: min(48%, 12rem);
+  --arrive: 0.52;
+  --dx: 40px;
+  --dy: 50px;
+  --spin: -6deg;
+  animation-name: float-wobble;
+  animation-duration: 7.6s;
+  animation-delay: 0.7s;
+}
+.sat--goal {
+  top: 16%;
+  left: 0;
+  --arrive: 0.62;
+  --dx: -50px;
+  --dy: -20px;
+  --spin: -10deg;
+  animation-duration: 5.8s;
+  animation-delay: 1s;
+}
+.sat--board {
+  bottom: 2%;
+  left: 2%;
+  width: min(52%, 14rem);
+  --arrive: 0.72;
+  --dx: -30px;
+  --dy: 60px;
+  --spin: 4deg;
+  animation-name: float-wobble;
+  animation-duration: 8.2s;
+  animation-delay: 0.5s;
+}
+
+/* Idle float on top of scroll transforms (individual translate/rotate compose). */
+@keyframes float-wobble {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  22% {
+    translate: 3px -4px;
+    rotate: 0.65deg;
+  }
+  48% {
+    translate: -2px -7px;
+    rotate: -0.45deg;
+  }
+  72% {
+    translate: 2px -3px;
+    rotate: 0.4deg;
+  }
+}
+
+@keyframes float-wobble-alt {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  28% {
+    translate: -3px -3px;
+    rotate: -0.7deg;
+  }
+  55% {
+    translate: 2px -6px;
+    rotate: 0.5deg;
+  }
+  78% {
+    translate: -2px -2px;
+    rotate: 0.35deg;
+  }
+}
+
+.hero-progress {
+  position: absolute;
+  left: var(--page-gutter);
+  bottom: max(var(--space-md), 0.75rem);
+  width: min(12rem, 30vw);
+  height: 2px;
+  background: oklch(94% 0.008 70 / 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 5;
+}
+.hero-progress > span {
+  display: block;
+  height: 100%;
+  width: calc(var(--p) * 100%);
+  background: var(--color-accent-glow);
+  transform-origin: left;
+}
+
+/* —— Split rows —— */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: center;
+  padding: var(--space-4xl) var(--page-gutter);
+  border-bottom: var(--rule);
+  --reveal: 0;
+}
+.row--flip .row__text { order: 2; }
+.row--flip .row__proof { order: 1; }
+
+.row__kicker {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-sm);
+  opacity: calc(0.2 + var(--reveal) * 0.8);
+  transform: translateY(calc((1 - var(--reveal)) * 12px));
+}
+.row h2 {
+  font-size: var(--text-2xl);
+  margin: 0 0 var(--space-md);
+  max-width: 16ch;
+  opacity: calc(0.15 + var(--reveal) * 0.85);
+  transform: translateY(calc((1 - var(--reveal)) * 28px));
+}
+.row p {
+  margin: 0 0 var(--space-lg);
+  max-width: 42ch;
+  color: var(--color-muted);
+  opacity: calc(0.1 + var(--reveal) * 0.9);
+  transform: translateY(calc((1 - var(--reveal)) * 20px));
+}
+.row p + p {
+  transition-delay: 40ms;
+}
+.chip {
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  border: 1px solid var(--color-ink);
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  opacity: var(--reveal);
+  transform: translateY(calc((1 - var(--reveal)) * 16px));
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.chip:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.chip:active {
+  transform: translateY(1px);
+}
+
+.row__proof {
+  --proof: var(--reveal);
+}
+.row__proof .proof-frame {
+  margin: 0;
+  transform:
+    translate3d(
+      calc(var(--proof-x, 48px) * (1 - var(--proof))),
+      calc(24px * (1 - var(--proof))),
+      0
+    )
+    scale(calc(0.92 + var(--proof) * 0.08));
+  opacity: calc(0.15 + var(--proof) * 0.85);
+  will-change: transform, opacity;
+}
+.row--flip .row__proof .proof-frame {
+  --proof-x: -48px;
+}
+.row__proof img {
+  width: 100%;
+  border: var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--color-paper-2);
+}
+.row__proof figcaption {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  opacity: var(--proof);
+}
+
+/* —— Pricing (Split Studio diptych + desk-card scrub) —— */
+.pricing {
+  padding: var(--space-4xl) var(--page-gutter) var(--space-3xl);
+  max-width: 72rem;
+  margin: 0 auto;
+  --reveal: 0;
+  --head: clamp(0, var(--reveal) / 0.38, 1);
+  --cta: clamp(0, (var(--reveal) - 0.62) / 0.28, 1);
+}
+
+.pricing__split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  gap: var(--space-3xl);
+  align-items: start;
+}
+
+.pricing__head {
+  position: sticky;
+  top: calc(var(--mast-offset, 6.75rem) + 1.75rem);
+  max-width: 28ch;
+  opacity: calc(0.15 + var(--head) * 0.85);
+  transform: translateY(calc((1 - var(--head)) * 28px));
+  will-change: transform, opacity;
+}
+.pricing__kicker {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-sm);
+}
+.pricing__head h2 {
+  font-size: var(--text-2xl);
+  margin: 0 0 var(--space-md);
+  max-width: 12ch;
+}
+.pricing__lede {
+  margin: 0 0 var(--space-lg);
+  color: var(--color-muted);
+  font-size: var(--text-md);
+  max-width: 34ch;
+  opacity: calc(0.2 + var(--head) * 0.8);
+  transform: translateY(calc((1 - var(--head)) * 14px));
+}
+.pricing__aside {
+  margin: 0;
+  padding-top: var(--space-lg);
+  border-top: var(--rule);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.55;
+  color: var(--color-accent);
+  max-width: 28ch;
+  opacity: var(--head);
+}
+
+.pricing__stack {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.price {
+  --delay: 0;
+  --card-in: clamp(0, (var(--reveal) - var(--delay)) / 0.4, 1);
+  --detail: clamp(0, (var(--card-in) - 0.18) / 0.36, 1);
+  --amount: clamp(0, (var(--card-in) - 0.34) / 0.3, 1);
+  --list: clamp(0, (var(--card-in) - 0.48) / 0.34, 1);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.55rem 1.65rem 1.5rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+  opacity: calc(0.1 + var(--card-in) * 0.9);
+  transform:
+    translate3d(
+      calc(var(--enter-x, 0px) * (1 - var(--card-in))),
+      calc((1 - var(--card-in)) * 48px),
+      0
+    )
+    scale(calc(0.94 + var(--card-in) * 0.06));
+  will-change: transform, opacity;
+  transition: box-shadow var(--dur-med) var(--ease-out);
+}
+
+.price--free {
+  --delay: 0.04;
+  --enter-x: 28px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  box-shadow: 0 12px 28px oklch(8% 0.02 40 / 0.05);
+}
+.price--paid {
+  --delay: 0.16;
+  --enter-x: 40px;
+  color: var(--color-on-panel);
+  background:
+    radial-gradient(120% 90% at 100% 0%, oklch(35% 0.08 45 / 0.55), transparent 55%),
+    linear-gradient(115deg, var(--color-panel) 0%, oklch(18% 0.05 40) 48%, oklch(28% 0.07 45) 100%);
+  border: 1px solid oklch(94% 0.008 70 / 0.12);
+  box-shadow:
+    0 28px 60px oklch(0% 0 0 / 0.38),
+    0 1px 0 oklch(100% 0 0 / 0.07) inset;
+  padding-block: 1.85rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .price--free:hover {
+    box-shadow: 0 18px 36px oklch(8% 0.02 40 / 0.09);
+    transform:
+      translate3d(0, calc((1 - var(--card-in)) * 48px - 2px), 0)
+      scale(calc(0.94 + var(--card-in) * 0.06));
+  }
+  .price--paid:hover {
+    box-shadow:
+      0 34px 70px oklch(0% 0 0 / 0.45),
+      0 1px 0 oklch(100% 0 0 / 0.08) inset;
+    transform:
+      translate3d(0, calc((1 - var(--card-in)) * 48px - 3px), 0)
+      scale(calc(0.94 + var(--card-in) * 0.06));
+  }
+}
+
+.price__rail {
+  position: absolute;
+  left: 0;
+  top: 1.4rem;
+  bottom: 1.4rem;
+  width: 2px;
+  border-radius: 999px;
+  z-index: 1;
+  transform: scaleY(var(--detail));
+  transform-origin: top;
+}
+.price--free .price__rail {
+  background: var(--color-accent);
+  opacity: 0.45;
+}
+.price--paid .price__rail {
+  background: var(--color-accent-glow);
+  opacity: 0.85;
+}
+
+.price__lines {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: calc(0.25 + var(--detail) * 0.75);
+  z-index: 0;
+}
+.price__lines span {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(70% 0.1 55 / 0.5),
+    transparent
+  );
+  transform: rotate(-12deg) translateX(calc((1 - var(--detail)) * -36px));
+}
+.price__lines span:nth-child(1) { top: 28%; }
+.price__lines span:nth-child(2) { top: 48%; opacity: 0.65; }
+.price__lines span:nth-child(3) { top: 68%; opacity: 0.4; }
+
+.price__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-left: var(--space-sm);
+  opacity: var(--detail);
+  transform: translateY(calc((1 - var(--detail)) * 12px));
+}
+.price__kicker,
+.price__tag {
+  margin: 0;
+  font-family: var(--font-outlier);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.price--free .price__kicker,
+.price--free .price__tag {
+  color: var(--color-accent);
+}
+.price--paid .price__kicker,
+.price--paid .price__tag {
+  color: var(--color-accent-glow);
+}
+.price__tag {
+  opacity: 0.85;
+}
+
+.price__name {
+  position: relative;
+  z-index: 1;
+  margin: var(--space-md) 0 0;
+  padding-left: var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--text-lg);
+  opacity: var(--detail);
+  transform: translateY(calc((1 - var(--detail)) * 10px));
+}
+.price--paid .price__name {
+  font-size: var(--text-xl);
+}
+
+.price__amt {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  margin: var(--space-xs) 0 0;
+  padding-left: var(--space-sm);
+  opacity: var(--amount);
+  transform: translateY(calc((1 - var(--amount)) * 24px))
+    scale(calc(0.95 + var(--amount) * 0.05));
+  transform-origin: left center;
+}
+.price__figure {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 5vw, 3.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.price__per {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 600;
+  opacity: 0.7;
+}
+.price__amt::after {
+  content: none;
+}
+
+.price__note {
+  position: relative;
+  z-index: 1;
+  margin: var(--space-sm) 0 0;
+  padding-left: var(--space-sm);
+  max-width: 36ch;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  opacity: calc(var(--amount) * 0.9);
+  transform: translateY(calc((1 - var(--amount)) * 10px));
+}
+.price--free .price__note {
+  color: var(--color-muted);
+}
+.price--paid .price__note {
+  color: var(--color-on-panel-muted);
+}
+
+.price__list {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: var(--space-xl) 0 0;
+  padding: var(--space-md) 0 0;
+  padding-left: var(--space-sm);
+  font-size: var(--text-sm);
+}
+.price--free .price__list {
+  border-top: 1px solid var(--color-rule);
+}
+.price--paid .price__list {
+  border-top: 1px solid oklch(94% 0.008 70 / 0.14);
+}
+.price__list li {
+  --i: 0;
+  --li: clamp(0, (var(--list) - (var(--i) * 0.12)) / 0.3, 1);
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: baseline;
+  padding: 0.65rem 0;
+  opacity: var(--li);
+  transform: translateY(calc((1 - var(--li)) * 12px));
+}
+.price__list li:nth-child(2) { --i: 1; }
+.price__list li:nth-child(3) { --i: 2; }
+.price__list li:nth-child(4) { --i: 3; }
+.price__list li + li {
+  border-top: 1px solid oklch(50% 0.01 60 / 0.14);
+}
+.price--paid .price__list li + li {
+  border-top-color: oklch(94% 0.008 70 / 0.1);
+}
+.price__feat-lab {
+  font-family: var(--font-outlier);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.price--free .price__feat-lab {
+  color: var(--color-accent);
+}
+.price--paid .price__feat-lab {
+  color: var(--color-accent-glow);
+}
+.price__feat-val {
+  min-width: 0;
+}
+.price--free .price__feat-val {
+  color: var(--color-muted);
+}
+.price--paid .price__feat-val {
+  color: var(--color-on-panel-muted);
+}
+
+.price__cta {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  margin: var(--space-xl) 0 0;
+  margin-left: var(--space-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  opacity: var(--cta);
+  transform: translateY(calc((1 - var(--cta)) * 14px));
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.price__cta:active {
+  transform: translateY(1px);
+}
+.price--paid .price__cta {
+  background: var(--color-on-panel);
+  color: var(--color-panel-deep);
+  border: 1px solid var(--color-on-panel);
+}
+.price--paid .price__cta:hover {
+  background: var(--color-accent-glow);
+  border-color: var(--color-accent-glow);
+  color: var(--color-ink);
+}
+.price__cta--ghost {
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+}
+.price__cta--ghost:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.foot-mast {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  align-items: baseline;
+  padding: var(--space-2xl) var(--page-gutter);
+  border-top: var(--rule);
+}
+.foot-mast__mark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--text-lg);
+}
+.foot-mast__tag {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  max-width: 48ch;
+}
+.foot-mast a {
+  color: var(--color-muted);
+}
+
+/* Mid widths (~800px): stack hero before it gets cramped */
+@media (max-width: 960px) {
+  .hero-track {
+    height: clamp(150vh, 130vh + 15vw, 190vh);
+  }
+  .hero-sticky {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: var(--space-md);
+    padding-block: var(--space-lg);
+  }
+  .hero-copy {
+    text-align: left;
+    max-width: 36rem;
+  }
+  .hero-copy h1 {
+    font-size: var(--text-display-s);
+    max-width: 14ch;
+  }
+  .hero-copy__lede {
+    margin-bottom: var(--space-md);
+    font-size: var(--text-base);
+  }
+  .hero-stage {
+    height: auto;
+    min-height: 16rem;
+    max-height: none;
+    padding-block: var(--space-sm);
+  }
+  .desk-card {
+    width: min(100%, 22rem);
+  }
+  .sat {
+    width: min(34%, 7rem);
+  }
+  .sat--goal,
+  .sat--board {
+    display: none;
+  }
+  .sat--blueprint {
+    top: -4%;
+    right: 2%;
+  }
+  .sat--band {
+    bottom: -2%;
+    right: 6%;
+  }
+  .pricing__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pricing__head {
+    position: static;
+    max-width: 40ch;
+    margin-bottom: var(--space-xl);
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--space-3xl);
+  }
+  .row--flip .row__text,
+  .row--flip .row__proof {
+    order: unset;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-sticky,
+  .row,
+  .row--flip,
+  .pricing__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pricing__head {
+    position: static;
+    max-width: 40ch;
+    margin-bottom: var(--space-xl);
+  }
+  .price--free,
+  .price--paid {
+    --enter-x: 0px;
+  }
+  .price__list li {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+  }
+  .row--flip .row__text,
+  .row--flip .row__proof {
+    order: unset;
+  }
+  .hero-track {
+    height: 155vh;
+  }
+  .hero-sticky {
+    align-content: center;
+    gap: var(--space-md);
+    padding-block: var(--space-md);
+  }
+  .hero-stage {
+    height: auto;
+    min-height: 14rem;
+    width: 100%;
+  }
+  .desk-card {
+    width: min(100%, 20rem);
+  }
+  .sat {
+    width: min(32%, 6.25rem);
+  }
+  .sat--goal,
+  .sat--board {
+    display: none;
+  }
+  .mast__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mast__links {
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+}
+
+/* Short viewports (laptops ~800px tall) */
+@media (max-height: 860px) {
+  .hero-track {
+    height: clamp(145vh, 155vh, 180vh);
+  }
+  .hero-sticky {
+    padding-block: var(--space-md);
+    gap: var(--space-md);
+  }
+  .hero-copy h1 {
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    margin-bottom: var(--space-sm);
+  }
+  .hero-copy__lede {
+    margin-bottom: var(--space-sm);
+  }
+  .hero-stage {
+    height: min(48vh, 22rem);
+  }
+  .desk-card {
+    width: min(100%, 20rem);
+    padding: 1.1rem 1.25rem;
+  }
+  .desk-card__label {
+    margin-top: 1.35rem;
+  }
+  .desk-card__amount {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+  }
+  .sat--goal,
+  .sat--board {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) and (max-height: 860px) {
+  .hero-track {
+    height: 145vh;
+  }
+  .hero-stage {
+    height: auto;
+    min-height: 12.5rem;
+  }
+  .sat--band {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-track {
+    height: auto;
+  }
+  .hero-sticky {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+  }
+  .hero-copy,
+  .hero-copy__lede,
+  .hero-copy__cta,
+  .hero-copy__kicker,
+  .desk-card,
+  .desk-card__top,
+  .desk-card__label,
+  .desk-card__amount,
+  .desk-card__mask,
+  .desk-card__lines,
+  .desk-card__lines span,
+  .sat,
+  .row__kicker,
+  .row h2,
+  .row p,
+  .chip,
+  .row__proof .proof-frame,
+  .row__proof figcaption,
+  .pricing__head,
+  .pricing__lede,
+  .pricing__aside,
+  .price,
+  .price__top,
+  .price__name,
+  .price__amt,
+  .price__note,
+  .price__list li,
+  .price__lines,
+  .price__lines span,
+  .price__rail,
+  .price__cta {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    translate: none !important;
+    rotate: none !important;
+    --tilt-x: 0 !important;
+    --tilt-y: 0 !important;
+    transition: none !important;
+  }
+  .hero-progress {
+    display: none;
+  }
+}
+
+    </style>
+</head>
+  <body id="top">
+    <header class="mast">
+      <p class="mast__issue">Anseris · Private desk</p>
+      <div class="mast__row">
+        <a class="mast__word" href="#top">Anseris</a>
+        <nav class="mast__links" aria-label="Primary">
+          <a href="#plan">Plan</a>
+          <a href="#tax">Tax</a>
+          <a href="#money">Money</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero-track" data-hero-track aria-label="Introduction">
+      <div class="hero-sticky">
+        <div class="hero-copy">
+          <p class="hero-copy__kicker">Equity-aware budgeting</p>
+          <h1>Wealth, kept with intention.</h1>
+          <p class="hero-copy__lede">
+            Forecast, budget, and goals that understand vest day — for people
+            whose income arrives in lumps, not neat monthly lines.
+          </p>
+          <a class="hero-copy__cta" href="#plan">See how it works</a>
+        </div>
+
+        <div class="hero-stage" aria-hidden="false">
+          <article class="desk-card" aria-label="Safe to spend desk card">
+            <div class="desk-card__lines" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="desk-card__top">
+              <span class="desk-card__brand">Anseris</span>
+              <span class="desk-card__delta">Today +$18.40</span>
+            </div>
+            <p class="desk-card__label">Safe to spend</p>
+            <p class="desk-card__amount">$2,847.60</p>
+            <p class="desk-card__mask">···· 4419</p>
+          </article>
+
+          <figure class="sat sat--blueprint">
+            <img
+              src="./assets/figma/14-blueprint-rows.png"
+              alt=""
+              width="334"
+              height="200"
+            />
+          </figure>
+          <figure class="sat sat--band">
+            <img
+              src="./assets/figma/15-bandbar.png"
+              alt=""
+              width="342"
+              height="168"
+            />
+          </figure>
+          <figure class="sat sat--goal">
+            <img
+              src="./assets/figma/10-goal-card.png"
+              alt=""
+              width="342"
+              height="148"
+            />
+          </figure>
+          <figure class="sat sat--board">
+            <img
+              src="./assets/figma/06-accounts-boarding-stack.png"
+              alt=""
+              width="1512"
+              height="388"
+            />
+          </figure>
+        </div>
+
+        <div class="hero-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section class="row" id="plan" data-scroll-section>
+      <div class="row__text">
+        <p class="row__kicker">Plan</p>
+        <h2>Forecast first. Budget as proposal.</h2>
+        <p>
+          The forecast produces facts on a 90-day horizon — P10 / P50 / P90
+          envelopes, buffer breach probability, available surplus. The budget
+          proposes how future money is used. It never mutates forecast facts.
+        </p>
+        <p>
+          Consistently over on dining? The plan rebalances. It doesn’t shame.
+          Underspend routes toward the highest-priority goal — on paper in v1.
+        </p>
+        <a class="chip" href="#tax">Next · Tax</a>
+      </div>
+      <div class="row__proof">
+        <figure class="proof-frame">
+          <img
+            src="./assets/figma/14-blueprint-rows.png"
+            alt="Blueprint rows showing target versus actual spending states"
+            width="334"
+            height="200"
+          />
+          <figcaption>Blueprint · target vs actual</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="row row--flip" id="tax" data-scroll-section>
+      <div class="row__text">
+        <p class="row__kicker">Tax</p>
+        <h2>April number. Safe harbor. Headroom.</h2>
+        <p>
+          Offer letter in → base, signing bonus, RSU grant, vest schedule out.
+          Vest events feed the forecast so August 15 doesn’t look like free
+          cash. Always an estimate. Never filing-grade.
+        </p>
+        <p>
+          Monarch doesn’t compute withholding gap or safe harbor. That’s the
+          durable gap — liability-adjacent for most apps, existential for this
+          one.
+        </p>
+        <a class="chip" href="#money">Next · Money</a>
+      </div>
+      <div class="row__proof">
+        <figure class="proof-frame">
+          <img
+            src="./assets/figma/15-bandbar.png"
+            alt="Forecast confidence band in paper and ink tones"
+            width="342"
+            height="168"
+          />
+          <figcaption>BandBar · forecast confidence</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="row" id="money" data-scroll-section>
+      <div class="row__text">
+        <p class="row__kicker">Accounts</p>
+        <h2>Boarding passes for money.</h2>
+        <p>
+          Plaid for cash day-to-day. SnapTrade later for holdings. Connections
+          stay healthy — stale data labeled stale. A confidently wrong forecast
+          is worse than none.
+        </p>
+        <a class="chip" href="#pricing">See pricing</a>
+      </div>
+      <div class="row__proof">
+        <figure class="proof-frame">
+          <img
+            src="./assets/figma/06-accounts-boarding-stack.png"
+            alt="Boarding stack card faces for net worth and linked institutions"
+            width="1512"
+            height="388"
+          />
+          <figcaption>Boarding Stack · Net / Chase / Amex / Fidelity</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section
+      class="pricing"
+      id="pricing"
+      data-scroll-section
+      aria-labelledby="pricing-title"
+    >
+      <div class="pricing__split">
+        <header class="pricing__head">
+          <p class="pricing__kicker">Pricing</p>
+          <h2 id="pricing-title">Habit free. Forecast paid.</h2>
+          <p class="pricing__lede">
+            Budgeting gets people to open it. Tax is why they stay. The forecast
+            is paid — it’s the hardest thing to replicate.
+          </p>
+          <p class="pricing__aside">
+            Free forever for the desk. Paid when the April number matters.
+          </p>
+        </header>
+
+        <div class="pricing__stack">
+          <article class="price price--free">
+            <div class="price__rail" aria-hidden="true"></div>
+            <div class="price__top">
+              <p class="price__kicker">Desk</p>
+              <p class="price__tag">Always free</p>
+            </div>
+            <h3 class="price__name">Free</h3>
+            <p class="price__amt">
+              <span class="price__figure">$0</span>
+            </p>
+            <p class="price__note">Build the habit before you pay for the engine.</p>
+            <ul class="price__list">
+              <li>
+                <span class="price__feat-lab">Money</span>
+                <span class="price__feat-val">Accounts · net worth · transactions</span>
+              </li>
+              <li>
+                <span class="price__feat-lab">Plan</span>
+                <span class="price__feat-val">Basic budget · goals</span>
+              </li>
+            </ul>
+            <a class="price__cta price__cta--ghost" href="#plan">See Plan</a>
+          </article>
+
+          <article class="price price--paid">
+            <div class="price__lines" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="price__rail" aria-hidden="true"></div>
+            <div class="price__top">
+              <p class="price__kicker">Core</p>
+              <p class="price__tag">The differentiator</p>
+            </div>
+            <h3 class="price__name">Paid</h3>
+            <p class="price__amt">
+              <span class="price__figure">~$12–15</span><span class="price__per">/mo</span>
+            </p>
+            <p class="price__note">
+              Forecast, tax position, and vest-aware planning — not a prettier
+              spreadsheet.
+            </p>
+            <ul class="price__list">
+              <li>
+                <span class="price__feat-lab">Forecast</span>
+                <span class="price__feat-val">90-day P10 / P50 / P90 · buffer risk</span>
+              </li>
+              <li>
+                <span class="price__feat-lab">Tax</span>
+                <span class="price__feat-val">April number · withholding · headroom</span>
+              </li>
+              <li>
+                <span class="price__feat-lab">Comp</span>
+                <span class="price__feat-val">Offer letter · vest schedule</span>
+              </li>
+              <li>
+                <span class="price__feat-lab">Brief</span>
+                <span class="price__feat-val">Weekly summary · one action</span>
+              </li>
+            </ul>
+            <a class="price__cta" href="#tax">See Tax</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot-mast">
+      <span class="foot-mast__mark">Anseris</span>
+      <p class="foot-mast__tag">
+        Anseris · Split Studio landing
+      </p>
+    </footer>
+    <script>
+/**
+ * Scroll-scrubbed Split Studio landing.
+ * Maps scroll position → CSS --hero-p / --reveal (Apple-style progress).
+ * In-page nav anchors ease to section (respects sticky mast offset).
+ * On load: linear 1.5s scrub from y=0 to hero end.
+ * Hero pieces: idle wobble + cursor tilt (fine pointers).
+ */
+(() => {
+  if (window.__anserisLanding) return;
+  window.__anserisLanding = true;
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.documentElement;
+  const mast = document.querySelector(".mast");
+  const track = document.querySelector("[data-hero-track]");
+  const sections = [...document.querySelectorAll("[data-scroll-section]")];
+
+  const clamp01 = (n) => Math.min(1, Math.max(0, n));
+  const AUTO_MS = 1500;
+
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  // Drop hash on load so reload always starts at the hero intro, not a deep link.
+  if (location.hash) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  let autoPlaying = false;
+  let expectedY = 0;
+  let autoEndY = 0;
+
+  // CSS `scroll-behavior: smooth` would turn every rAF scrollTo into a competing
+  // smooth animation (rubber-band back to 0). Force instant jumps.
+  function jumpTo(y) {
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+  }
+
+  function syncMastOffset() {
+    const h = mast ? mast.getBoundingClientRect().height : 0;
+    root.style.setProperty("--mast-offset", `${Math.round(h)}px`);
+    root.style.scrollPaddingTop = `${Math.round(h + 12)}px`;
+    return h;
+  }
+
+  function heroEndY() {
+    if (!track) return 0;
+    const top = track.getBoundingClientRect().top + window.scrollY;
+    return Math.max(0, top + track.offsetHeight - window.innerHeight);
+  }
+
+  function heroProgress() {
+    if (autoPlaying && autoEndY > 0) return clamp01(expectedY / autoEndY);
+    const end = heroEndY();
+    if (end <= 0) return 1;
+    return clamp01(window.scrollY / end);
+  }
+
+  function sectionProgress(el) {
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const isPricing = el.id === "pricing";
+    const start = vh * (isPricing ? 0.95 : 0.88);
+    const end = vh * (isPricing ? 0.18 : 0.28);
+    return clamp01((start - rect.top) / (start - end));
+  }
+
+  let ticking = false;
+
+  function paint() {
+    ticking = false;
+    if (reduce) {
+      root.style.setProperty("--hero-p", "1");
+      sections.forEach((el) => el.style.setProperty("--reveal", "1"));
+      return;
+    }
+
+    root.style.setProperty("--hero-p", heroProgress().toFixed(4));
+    sections.forEach((el) => {
+      el.style.setProperty("--reveal", sectionProgress(el).toFixed(4));
+    });
+  }
+
+  function requestPaint() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(paint);
+  }
+
+  function mastOffset() {
+    const raw = getComputedStyle(root).scrollPaddingTop;
+    const n = parseFloat(raw);
+    return Number.isFinite(n) ? n : 108;
+  }
+
+  function easeOutCubic(t) {
+    return 1 - (1 - t) ** 3;
+  }
+
+  function scrollToY(target, duration, easing) {
+    const start = window.scrollY;
+    const delta = target - start;
+    if (Math.abs(delta) < 2) return;
+
+    autoPlaying = false;
+    let t0 = 0;
+
+    function frame(now) {
+      if (!t0) t0 = now;
+      const t = Math.min(1, (now - t0) / duration);
+      jumpTo(start + delta * easing(t));
+      requestPaint();
+      if (t < 1) requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const target = window.scrollY + el.getBoundingClientRect().top - mastOffset();
+    if (reduce) {
+      jumpTo(target);
+      return;
+    }
+
+    const duration = Math.min(1100, Math.max(480, Math.abs(target - window.scrollY) * 0.55));
+    scrollToY(target, duration, easeOutCubic);
+  }
+
+  function runAutoHero() {
+    if (reduce || !track) return;
+
+    syncMastOffset();
+    jumpTo(0);
+    expectedY = 0;
+
+    const endY = heroEndY();
+    if (endY < 48) return;
+
+    autoPlaying = true;
+    autoEndY = endY;
+    root.style.scrollBehavior = "auto";
+    let t0 = 0;
+
+    function frame(now) {
+      if (!autoPlaying) return;
+      if (!t0) t0 = now;
+
+      const t = Math.min(1, (now - t0) / AUTO_MS);
+      expectedY = endY * t;
+      jumpTo(expectedY);
+      root.style.setProperty("--hero-p", t.toFixed(4));
+
+      if (t < 1) {
+        requestAnimationFrame(frame);
+        return;
+      }
+
+      expectedY = endY;
+      jumpTo(endY);
+      root.style.setProperty("--hero-p", "1");
+      autoPlaying = false;
+      autoEndY = 0;
+      root.style.scrollBehavior = "";
+      requestPaint();
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
+
+    const id = href.slice(1);
+    if (!document.getElementById(id)) return;
+
+    event.preventDefault();
+    history.pushState(null, "", href);
+    scrollToId(id);
+  });
+
+  window.addEventListener("scroll", requestPaint, { passive: true });
+
+  if (reduce) {
+    syncMastOffset();
+    paint();
+    return;
+  }
+
+  window.addEventListener(
+    "resize",
+    () => {
+      syncMastOffset();
+      requestPaint();
+    },
+    { passive: true },
+  );
+
+  syncMastOffset();
+  jumpTo(0);
+  paint();
+  runAutoHero();
+
+  // Cursor tilt — each hero piece leans toward the pointer.
+  const stage = document.querySelector(".hero-stage");
+  const tiltPieces = stage
+    ? [...stage.querySelectorAll(".desk-card, .sat")]
+    : [];
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+  function clampTilt(n) {
+    return Math.max(-1, Math.min(1, n));
+  }
+
+  function setTilt(el, x, y) {
+    el.style.setProperty("--tilt-x", x.toFixed(3));
+    el.style.setProperty("--tilt-y", y.toFixed(3));
+  }
+
+  function resetTilt() {
+    tiltPieces.forEach((el) => setTilt(el, 0, 0));
+  }
+
+  if (stage && tiltPieces.length && finePointer) {
+    stage.addEventListener(
+      "pointermove",
+      (event) => {
+        tiltPieces.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.width < 8 || rect.height < 8) return;
+          const x = (event.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.55);
+          const y = (event.clientY - (rect.top + rect.height / 2)) / (rect.height * 0.55);
+          setTilt(el, clampTilt(x), clampTilt(y));
+        });
+      },
+      { passive: true },
+    );
+    stage.addEventListener("pointerleave", resetTilt, { passive: true });
+  }
+})();
+
+    </script>
+</body>
+</html>
